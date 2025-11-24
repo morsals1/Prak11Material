@@ -1,0 +1,73 @@
+﻿<Page x:Class="WpfP7.Pages.RegisterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:validators="clr-namespace:WpfP7.ValidationRules"
+      Title="RegisterPage"
+      Background="{DynamicResource AppBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Style="{StaticResource CenterStackPanel}">
+            <TextBlock Text="Регистрация доктора" Style="{StaticResource PageTitle}"/>
+
+            <Label Content="Имя"/>
+            <TextBox x:Name="NameTextBox">
+                <TextBox.Text>
+                    <Binding Path="CurrentDoctor.Name" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:RequiredRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Content="Фамилия"/>
+            <TextBox x:Name="LastNameTextBox">
+                <TextBox.Text>
+                    <Binding Path="CurrentDoctor.LastName" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:RequiredRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Content="Отчество"/>
+            <TextBox x:Name="MiddleNameTextBox">
+                <TextBox.Text>
+                    <Binding Path="CurrentDoctor.MiddleName" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:RequiredRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Content="Специализация"/>
+            <TextBox x:Name="SpecificationTextBox">
+                <TextBox.Text>
+                    <Binding Path="CurrentDoctor.Specification" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:RequiredRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <Label Content="Пароль"/>
+            <PasswordBox x:Name="PasswordBox"/>
+
+            <Label Content="Подтверждение пароля"/>
+            <PasswordBox x:Name="ConfirmPasswordBox"/>
+
+            <StackPanel Orientation="Horizontal" Style="{StaticResource HorizontalStackPanel}">
+                <Button Style="{StaticResource AddButton}" Content="Зарегистрировать" Click="RegisterButton_Click"/>
+                <Button Style="{StaticResource StandardButton}" Content="Назад" Click="BackButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

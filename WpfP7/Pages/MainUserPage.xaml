@@ -1,0 +1,70 @@
+﻿<Page x:Class="WpfP7.Pages.MainUserPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="MainUserPage"
+      Background="{DynamicResource AppBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <materialDesign:Card Grid.Row="0" >
+            <StackPanel>
+                <TextBlock Text="Информация о докторе" Style="{StaticResource PageTitle}"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding CurrentDoctor.LastName}"/>
+                    <TextBlock Text=" "/>
+                    <TextBlock Text="{Binding CurrentDoctor.Name}"/>
+                    <TextBlock Text=" "/>
+                    <TextBlock Text="{Binding CurrentDoctor.MiddleName}"/>
+                    <TextBlock Text=" - "/>
+                    <TextBlock Text="{Binding CurrentDoctor.Specification}"/>
+                    <TextBlock Text=", ID:"/>
+                    <TextBlock Text="{Binding CurrentDoctor.Id}"/>
+                </StackPanel>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Style="{StaticResource HorizontalStackPanel}">
+            <Button Style="{StaticResource AddButton}" 
+                    Content="Создать пациента" 
+                    Click="CreatePatientButton_Click"/>
+            <Button Style="{StaticResource StandardButton}" 
+                    Content="Начать прием" 
+                    Click="StartAppointmentButton_Click"/>
+            <Button Style="{StaticResource StandardButton}" 
+                    Content="Изменить информацию" 
+                    Click="EditInfoButton_Click"/>
+            <Button Style="{StaticResource DeleteButton}"
+                    Content="Удалить пациента"
+                    Click="DeleteButton_Click"/>
+        </StackPanel>
+
+        <materialDesign:Card Grid.Row="2">
+            <StackPanel>
+                <TextBlock Text="Список пациентов" Style="{StaticResource PageTitle}"/>
+                <ListView ItemsSource="{Binding Patients}" 
+                          SelectedItem="{Binding SelectedPatient}"
+                          MouseDoubleClick="PatientList_DoubleClick" Background="Transparent">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <materialDesign:Card Style="{StaticResource ItemCard}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding LastName}" Foreground="{DynamicResource PrimaryTextColor}"/>
+                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource MainTextColor}"/>
+                                    <TextBlock Text="{Binding MiddleName}" Foreground="{DynamicResource MainTextColor}"/>
+                                    <TextBlock Text="{Binding PhoneNumber, StringFormat={}{0:# (###) ### ## ##}}" 
+                                               Foreground="{DynamicResource SecondaryTextColor}"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</Page>
